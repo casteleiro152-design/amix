@@ -66,12 +66,8 @@ AutoMixStageStudioAudioProcessor::createParameterLayout()
 
 void AutoMixStageStudioAudioProcessor::updateTrackProperties(const TrackProperties& properties)
 {
-    juce::String newName;
-    juce::Colour newCol;
-    if (properties.name.has_value())
-        newName = *properties.name;
-    if (properties.colour.has_value())
-        newCol = *properties.colour;
+    const juce::String newName = properties.name;
+    const juce::Colour newCol = properties.colour
 
     stageHub->updateTrackInfo(instanceId, newName, newCol);
     if (newName.isNotEmpty() && !hasAutoDetected && !stateRestoredFromDaw)
